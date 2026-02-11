@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositori Digital Widyaiswara - BDK Semarang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <div class="min-h-screen flex">
+        
+        <aside class="w-64 bg-emerald-800 text-white hidden md:block">
+            <div class="p-6">
+                <h1 class="text-xl font-bold border-b border-emerald-700 pb-4">BDK Semarang</h1>
+            </div>
+            <nav class="mt-4">
+                <a href="#" class="block py-3 px-6 bg-emerald-900 border-l-4 border-yellow-400">
+                    <i class="fas fa-home mr-2"></i> Dashboard
+                </a>
+                <a href="#" class="block py-3 px-6 hover:bg-emerald-700 transition">
+                    <i class="fas fa-book mr-2"></i> Bahan Pelatihan
+                </a>
+                <a href="#" class="block py-3 px-6 hover:bg-emerald-700 transition">
+                    <i class="fas fa-upload mr-2"></i> Upload File
+                </a>
+                <a href="#" class="block py-3 px-6 hover:bg-emerald-700 transition">
+                    <i class="fas fa-users mr-2"></i> Daftar Widyaiswara
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1">
+            <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+                <div class="flex items-center bg-gray-100 px-4 py-2 rounded-lg w-1/2">
+                    <i class="fas fa-search text-gray-400 mr-2"></i>
+                    <input type="text" placeholder="Cari modul atau bahan pelatihan..." class="bg-transparent outline-none w-full text-sm">
+                </div>
+                <div class="flex items-center">
+                    <span class="mr-4 text-sm font-medium">Halo, Widyaiswara</span>
+                    <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <h2 class="text-2xl font-bold mb-6">Repositori Digital</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="text-gray-500 text-sm">Total Dokumen</p>
+                        <h3 class="text-3xl font-bold text-emerald-700">124</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="text-gray-500 text-sm">Kategori Materi</p>
+                        <h3 class="text-3xl font-bold text-blue-700">12</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <p class="text-gray-500 text-sm">Penyimpanan Terpakai</p>
+                        <h3 class="text-3xl font-bold text-orange-700">45%</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-gray-100 flex justify-between items-center">
+                        <h4 class="font-bold">File Terbaru</h4>
+                        <button class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-emerald-700 transition">
+                            + Tambah File
+                        </button>
+                    </div>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-400 text-xs uppercase uppercase tracking-wider">
+                                <th class="p-4">Nama File</th>
+                                <th class="p-4">Kategori</th>
+                                <th class="p-4">Tanggal</th>
+                                <th class="p-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="border-b border-gray-50 hover:bg-gray-50">
+                                <td class="p-4 font-medium"><i class="far fa-file-pdf text-red-500 mr-2"></i> Modul Moderasi Beragama.pdf</td>
+                                <td class="p-4"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-md text-xs">Pendidikan</span></td>
+                                <td class="p-4 text-gray-500">09 Feb 2026</td>
+                                <td class="p-4 text-center">
+                                    <button class="text-emerald-600 hover:underline">Download</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-50 hover:bg-gray-50">
+                                <td class="p-4 font-medium"><i class="far fa-file-powerpoint text-orange-500 mr-2"></i> Strategi Pembelajaran.pptx</td>
+                                <td class="p-4"><span class="px-2 py-1 bg-purple-100 text-purple-700 rounded-md text-xs">Metodologi</span></td>
+                                <td class="p-4 text-gray-500">07 Feb 2026</td>
+                                <td class="p-4 text-center">
+                                    <button class="text-emerald-600 hover:underline">Download</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+<div id="uploadModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6">
+        <h3 class="text-lg font-bold mb-4">Upload Bahan Pelatihan</h3>
+        <form action="upload.php" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file_materi" class="block w-full text-sm text-gray-500 mb-4
+                file:mr-4 file:py-2 file:px-4
+                file:rounded-full file:border-0
+                file:text-sm file:font-semibold
+                file:bg-emerald-50 file:text-emerald-700
+                hover:file:bg-emerald-100" required>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="toggleModal()" class="px-4 py-2 text-gray-500">Batal</button>
+                <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-lg">Upload Sekarang</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleModal() {
+        document.getElementById('uploadModal').classList.toggle('hidden');
+    }
+    // Hubungkan tombol "+ Tambah File" ke fungsi ini
+</script>
+</body>
+</html>
